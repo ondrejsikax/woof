@@ -44,6 +44,10 @@ checksum:
   name_template: "{{ .ProjectName }}_checksums.txt"
   algorithm: sha256
 
+after:
+  hooks:
+    - komac update ondrejsikax.woof --version {{ .Version }} --urls https://github.com/ondrejsikax/woof/releases/download/v{{ .Version }}/woof.exe --submit
+
 brews:
   -
     name: woof
