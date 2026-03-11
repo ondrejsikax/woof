@@ -4,6 +4,7 @@ project_name: woof
 
 before:
   hooks:
+    - which komac
     - rm -rf ./dist
     - go mod tidy
     - git push
