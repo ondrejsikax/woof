@@ -47,6 +47,8 @@ checksum:
 publishers:
   - name: komac
     cmd: komac update ondrejsikax.woof --version {{ .Version }} --urls https://github.com/ondrejsikax/woof/releases/download/v{{ .Version }}/woof.exe --submit
+    env:
+      - GITHUB_TOKEN={{ .Env.GITHUB_TOKEN }}
 
 brews:
   -
