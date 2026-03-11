@@ -50,19 +50,15 @@ publishers:
     env:
       - GITHUB_TOKEN={{ .Env.GITHUB_TOKEN }}
 
-brews:
-  -
-    name: woof
+homebrew_casks:
+  - name: woof
     repository:
       owner: ondrejsikax
       name: homebrew-tap
     skip_upload: auto
     homepage: https://github.com/ondrejsikax/woof
-    url_template: "https://github.com/ondrejsikax/woof/releases/download/{{ .Tag }}/{{ .ArtifactName }}"
-    directory: Formula
+    url:
+      template: "https://github.com/ondrejsikax/woof/releases/download/{{ .Tag }}/{{ .ArtifactName }}"
+    directory: Casks
     caveats: "How to use this binary: https://github.com/ondrejsikax/woof"
     description: "woof"
-    install: |
-      bin.install "woof"
-    test: |
-      system "#{bin}/woof version"
